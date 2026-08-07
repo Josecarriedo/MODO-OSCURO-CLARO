@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html data-theme="light">
+<head>
+    <title>Tema Claro Oscuro</title>
+    <style>
+        /* 1 y 2. Variables de colores */
+        :root { --fondo: #ffffff; --letras: #1a1a1a; --gris: #eee; }
+        [data-theme='dark'] { --fondo: #121212; --letras: #ffffff; --gris: #333; }
+
+        body { background: var(--fondo); color: var(--letras); font-family: sans-serif; }
+        
+        /* Entregable: Navbar, Tarjeta y Botón */
+        .nav { background: var(--gris); padding: 10px; display: flex; justify-content: space-between; }
+        .caja { background: var(--gris); padding: 20px; margin: 20px; border-radius: 5px; }
+        .btn { background: #4f46e5; color: white; padding: 5px 10px; cursor: pointer; border: none; }
+    </style>
+</head>
+<body>
+
+    <div class="nav">
+        <span>Mi Web</span>
+        <button id="boton" class="btn">Tema</button>
+    </div>
+
+    <div class="caja">
+        <h2>Hola Profesor</h2>
+        <p>Esta tarjeta cambia con las variables CSS.</p>
+    </div>
+
+    <script>
+        let btn = document.getElementById('boton');
+        let html = document.documentElement;
+
+        // 4. Recordar tema al recargar
+        let guardado = localStorage.getItem('mi-tema') || 'light';
+        html.setAttribute('data-theme', guardado);
+
+        // 3. Cambiar tema con clic
+        btn.onclick = function() {
+            let actual = html.getAttribute('data-theme');
+            let nuevo = (actual === 'light') ? 'dark' : 'light';
+            
+            html.setAttribute('data-theme', nuevo);
+            localStorage.setItem('mi-tema', nuevo);
+        };
+    </script>
+
+</body>
+</html>
